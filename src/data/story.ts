@@ -474,7 +474,7 @@ export const SCENES: Record<string, Scene> = {
     timeLabel: '9:15 PM',
     speaker: 'narrator',
     text: 'Rain streaks the floor-to-ceiling glass of Le Marais, blurring the neon red of the avenue into watercolor. Across the linen tablecloth, David cuts his steak with surgical precision, his watch glinting under the low brass pendant.',
-    backgroundimageurl: './images/window.jpg',
+    backgroundImageUrl: './images/window.jpg',
     backgroundGradient:
       'radial-gradient(circle at 20% 20%, rgba(159, 18, 57, 0.22), transparent 45%), radial-gradient(circle at 80% 75%, rgba(212, 175, 55, 0.14), transparent 50%), linear-gradient(160deg, #09090b 0%, #141218 55%, #09090b 100%)',
     ambientTag: 'Rain on Glass · Soft Jazz',
@@ -610,7 +610,7 @@ export const SCENES: Record<string, Scene> = {
     timeLabel: '10:34 PM',
     speaker: 'narrator',
     text: 'The cab slices through puddles, passing the discreet brass canopy of The Velvet Room two blocks before your street. Through the fogged window, you catch the silhouette of someone smoking under the awning—then the intersection turns green.',
-    backgroundimageurl: './images/window.jpg',
+    backgroundImageUrl: './images/window.jpg',
     backgroundGradient:
       'radial-gradient(circle at 30% 35%, rgba(159, 18, 57, 0.28), transparent 45%), radial-gradient(circle at 75% 70%, rgba(212, 175, 55, 0.14), transparent 45%), linear-gradient(145deg, #09090b 0%, #161118 100%)',
     choices: [
@@ -758,7 +758,6 @@ export const SCENES: Record<string, Scene> = {
     backgroundGradient:
       'radial-gradient(circle at 25% 20%, rgba(159, 18, 57, 0.25), transparent 45%), radial-gradient(circle at 80% 30%, rgba(212, 175, 55, 0.16), transparent 45%), linear-gradient(180deg, #09090b 0%, #151218 100%)',
     ambientTag: 'Open Phone Mode to reply, or choose your night below',
-    backgroundimageurl: './images/apartment.jpg',
     choices: [
       {
         id: 'c10_open_phone',
@@ -787,7 +786,7 @@ export const SCENES: Record<string, Scene> = {
     text: 'Midnight settles over the skyline. For the first time in months, nobody is managing your calendar. Three possibilities hum just beneath the surface—each one a crack in the alibi you’ve built.',
     backgroundGradient:
     'radial-gradient(circle at 50% 20%, rgba(159, 18, 57, 0.28), transparent 50%), linear-gradient(160deg, #09090b 0%, #171216 100%)',
-    backgroundimageurl: './images/window.jpg',
+    backgroundImageUrl: './images/window.jpg',
 
       choices: [
       {
@@ -857,7 +856,6 @@ export const SCENES: Record<string, Scene> = {
     backgroundImageUrl: './images/lounge.jpg',
     backgroundGradient:
       'radial-gradient(circle at 35% 30%, rgba(159, 18, 57, 0.38), transparent 50%), radial-gradient(circle at 80% 80%, rgba(212, 175, 55, 0.16), transparent 45%), linear-gradient(160deg, #09090b 0%, #1c0d13 100%)',
-    backgroundimageurl: './images/lounge.jpg',
       choices: [
       {
         id: 'c12m_honest',

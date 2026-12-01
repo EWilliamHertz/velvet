@@ -25,28 +25,44 @@ export function PhoneOverlay({
   onMarkRead,
   onSendReply,
 }: PhoneOverlayProps) {
-  const [activeInterest, setActiveInterest] = useState<LoveInterestId>('julian');
+  const unlockedInterests = INTEREST_ORDER.filter(
+    (id) => gameState.phoneThreads[id]?.unlocked
+  );
+  const [activeInterest, setActiveInterest] = useState<LoveInterestId>(
+    unlockedInterests[0] ?? 'julian'
+  );
   const [isTyping, setIsTyping] = useState(false);
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
-  const threadConfig = PHONE_THREADS[activeInterest];
-  const threadState = gameState.phoneThreads[activeInterest];
+  const hasUnlocked = unlockedInterests.length > 0;
+  const currentId = unlockedInterests.includes(activeInterest)
+    ? activeInterest
+    : unlockedInterests[0] ?? 'julian';
+
+  const threadConfig = PHONE_THREADS[currentId];
+  const threadState = gameState.phoneThreads[currentId];
   const activeNode =
-    threadState.currentNodeId && !threadState.completed
+    hasUnlocked && threadState.currentNodeId && !threadState.completed
       ? threadConfig.nodes[threadState.currentNodeId]
       : null;
 
   useEffect(() => {
-    if (open && gameState.phoneThreads[activeInterest].unread) {
-      onMarkRead(activeInterest);
+    if (hasUnlocked && !unlockedInterests.includes(activeInterest)) {
+      setActiveInterest(unlockedInterests[0]);
     }
-  }, [open, activeInterest, gameState.phoneThreads, onMarkRead]);
+  }, [hasUnlocked, unlockedInterests, activeInterest]);
+
+  useEffect(() => {
+    if (open && hasUnlocked && gameState.phoneThreads[currentId]?.unread) {
+      onMarkRead(currentId);
+    }
+  }, [open, hasUnlocked, currentId, gameState.phoneThreads, onMarkRead]);
 
   useEffect(() => {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
-  }, [threadState.history.length, isTyping, activeInterest, open]);
+  }, [threadState?.history.length, isTyping, currentId, open]);
 
   const handleSelectThread = (id: LoveInterestId) => {
     setActiveInterest(id);
@@ -99,9 +115,11 @@ export function PhoneOverlay({
                   Encrypted · Late-Night Texts
                 </p>
                 <h3 className="font-serif text-lg font-semibold text-zinc-100">
-                  {threadConfig.contactName}
+                  {hasUnlocked ? threadConfig.contactName : 'No Contacts Yet'}
                 </h3>
-                <p className="text-[11px] text-zinc-400">{threadConfig.contactSubtitle}</p>
+                <p className="text-[11px] text-zinc-400">
+                  {hasUnlocked ? threadConfig.contactSubtitle : 'Your private inbox is empty'}
+                </p>
               </div>
               <button
                 type="button"
@@ -114,36 +132,45 @@ export function PhoneOverlay({
             </div>
 
             {/* Contact Thread Tabs */}
-            <div className="grid grid-cols-3 gap-1.5 border-b border-white/8 bg-[#0e0e11] p-2">
-              {INTEREST_ORDER.map((id) => {
-                const cfg = PHONE_THREADS[id];
-                const st = gameState.phoneThreads[id];
-                const char = CHARACTERS[id];
-                const isActive = activeInterest === id;
+            {hasUnlocked ? (
+              <div className="grid grid-cols-3 gap-1.5 border-b border-white/8 bg-[#0e0e11] p-2">
+                {unlockedInterests.map((id) => {
+                  const cfg = PHONE_THREADS[id];
+                  const st = gameState.phoneThreads[id];
+                  const char = CHARACTERS[id];
+                  const isActive = currentId === id;
 
-                return (
-                  <button
-                    key={id}
-                    type="button"
-                    onClick={() => handleSelectThread(id)}
-                    className={`relative flex items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-xs font-medium transition ${
-                      isActive
-                        ? 'border border-[#d4af37]/40 bg-[#18181b] text-zinc-100'
-                        : 'border border-transparent text-zinc-400 hover:bg-[#18181b]/50 hover:text-zinc-200'
-                    }`}
-                  >
-                    <span
-                      className="h-2 w-2 rounded-full"
-                      style={{ backgroundColor: char.accentColor }}
-                    />
-                    <span className="truncate">{cfg.contactName.split(' ')[0]}</span>
-                    {st.unread && (
-                      <span className="h-2 w-2 rounded-full bg-[#e11d48]" />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      onClick={() => handleSelectThread(id)}
+                      className={`relative flex items-center justify-center gap-1.5 rounded-xl px-2 py-2 text-xs font-medium transition ${
+                        isActive
+                          ? 'border border-[#d4af37]/40 bg-[#18181b] text-zinc-100'
+                          : 'border border-transparent text-zinc-400 hover:bg-[#18181b]/50 hover:text-zinc-200'
+                      }`}
+                    >
+                      <span
+                        className="h-2 w-2 rounded-full"
+                        style={{ backgroundColor: char.accentColor }}
+                      />
+                      <span className="truncate">{cfg.contactName.split(' ')[0]}</span>
+                      {st.unread && (
+                        <span className="h-2 w-2 rounded-full bg-[#e11d48]" />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="flex flex-1 flex-col items-center justify-center px-8 text-center">
+                <p className="font-serif text-base text-zinc-300">No encrypted threads yet</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-zinc-500">
+                  Contacts will appear here once you cross paths with someone worth texting after midnight.
+                </p>
+              </div>
+            )}
 
             {/* Messages Feed */}
             <div
